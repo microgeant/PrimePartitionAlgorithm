@@ -8,7 +8,7 @@
 
 Every prime generator you've used works by elimination: list a range of integers, cross out the composites, keep what's left. The Prime Partition Algorithm flips that around. Starting from the seed set `{1, 2}`, it *constructs* new primes algebraically — partitioning the set, exponentiating and multiplying within each half, then combining the results — and lets the set of known primes grow itself, iteration by iteration.
 
-This (admittedly inefficient) algorithm grew out of a simple question: "Is it possible to generate primes without relying on either a sieve or a primality test?" We answer in the affirmative, using only a primordial seed set, a few algebraic operations, and [a single observation due to Euclid](#why-no-primality-test).
+This (admittedly inefficient) algorithm grew out of a simple question: "Is it possible to generate primes without relying on either a sieve or a primality test?" We answer in the affirmative, using only a primordial seed set, a few algebraic operations, and a single observation due to Euclid.
 
 ![Demo](publication/demo/demo.gif)
 
@@ -28,13 +28,9 @@ Starting with a seed set (e.g., `{1, 2}`):
 6. **Grow** the seed set with newly discovered primes
 7. **Repeat** for multiple iterations
 
-Each iteration reaches further into the number line — new primes sprouting from the arithmetic of the ones before them.
+Each iteration reaches further into the number line. New primes sprout from the arithmetic of the ones before them.
 
 ![Recipe](publication/demo/recipe.gif)
-
-### Why No Primality Test?
-
-Step 5 only checks the range. It never tests a candidate for primality, and it doesn't need to. This is the same idea as Euclid's proof that there are infinitely many primes. Every prime in the seed set divides exactly one of the two products, so it can't divide their sum or their difference. That means every candidate has no prime factor ≤ `max`. A composite number below `max²` must have a prime factor ≤ `max`, so as long as the seed set contains every prime up to `max`, every candidate inside `(max, max²]` is prime. (If a prime were ever skipped, say 311, a composite like 311·313 could slip into a later window.)
 
 ### The Arithmetic Fulcrum
 
@@ -50,7 +46,7 @@ For a longer view, [this Manim animation](publication/demo/NumberLineMagnificati
 
 ## Quick Start
 
-No dependencies required — grab the Python version and run it:
+No dependencies required. Grab the Python version and run it:
 
 ```bash
 git clone https://github.com/microgeant/PrimePartitionAlgorithm.git
@@ -67,7 +63,7 @@ Found composites: []
 
 ## Implementations
 
-The same algorithm, faithfully reimplemented across nine languages — pick the one you're comfortable reading, or compare a few to see how the idea translates across paradigms.
+The same algorithm, faithfully reimplemented across nine languages. Pick the one you're comfortable reading, or compare a few to see how the idea translates across paradigms.
 
 | Language | Source | Notes |
 |----------|--------|-------|
