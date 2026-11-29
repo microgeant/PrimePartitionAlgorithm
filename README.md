@@ -8,7 +8,7 @@
 
 Every prime generator you've used works by elimination: list a range of integers, cross out the composites, keep what's left. The Prime Partition Algorithm flips that around. Starting from the seed set `{1, 2}`, it *constructs* new primes algebraically — partitioning the set, exponentiating and multiplying within each half, then combining the results — and lets the set of known primes grow itself, iteration by iteration.
 
- No sieve. No primality test. Just a seed set, a few algebraic operations, and one observation from Euclid.
+ This (inefficient) algorithm is born out of the simple question: "Is it possible to generate primes without relying on neither sieve nor primality test?". We answer it in the affirmative using a primordial seed set, a few algebraic operations, and one observation from Euclid.
 
 ![Demo](publication/demo/demo.gif)
 
