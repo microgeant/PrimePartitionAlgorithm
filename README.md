@@ -101,7 +101,7 @@ PrimePartitionAlgorithm/
 
 This is a constructive curiosity, not a practical prime generator. Each iteration partitions a seed set of size `n`, raises elements to exponents up to `E`, and filters every combination by range — roughly `(2E)^n` candidates per step (counted with repetitions), giving a cumulative cost of `O(N · (2E)^N)` over `N` iterations. Every prime added to the seed set multiplies the cost of finding the next one by roughly `2E` (the paper's "Price of Magic").
 
-In practice, [`publication/prime_synthesis.py`](publication/prime_synthesis.py) (the full algorithm from the paper's Listing 1: exponents on both subsets, with an uncapped adaptive exponent schedule) takes **~21 minutes** across 7 iterations to synthesize every prime up to **199** (it reaches as high as 283, but misses 211 and 223) — over 20 of those minutes in the last iteration alone. A Sieve of Eratosthenes finds the same primes in well under a millisecond. Full numbers in [`publication/prime_synthesis_results.md`](publication/prime_synthesis_results.md).
+In practice, [`publication/prime_synthesis.py`](publication/prime_synthesis.py) (the full algorithm, with exponents on both subsets and the paper's uncapped adaptive exponent schedule `E_k`) takes **~21 minutes** across 7 iterations to synthesize every prime up to **199** (it reaches as high as 283, but misses 211 and 223) — over 20 of those minutes in the last iteration alone. A Sieve of Eratosthenes finds the same primes in well under a millisecond. Full numbers in [`publication/prime_synthesis_results.md`](publication/prime_synthesis_results.md).
 
 | | Prime Partition Algorithm | Sieve of Eratosthenes |
 |---|---|---|
