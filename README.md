@@ -1,7 +1,7 @@
 # Prime Partition Algorithm
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Preprint](https://img.shields.io/badge/preprint-Zenodo-blue)](https://zenodo.org/records/24992148)
+[![Preprint](https://img.shields.io/badge/preprint-Zenodo-blue)](https://doi.org/10.5281/zenodo.20549510)
 [![Languages](https://img.shields.io/badge/implementations-9-brightgreen)](#implementations)
 
 **Grow prime numbers instead of sieving for them.**
@@ -14,7 +14,7 @@ This (admittedly inefficient) algorithm grew out of a simple question: "Is it po
 
 ## Overview
 
-A rough version of this technique was originally published [here](https://github.com/EtherBit/A-Most-Curious-Algorithm) and [here](https://github.com/EtherBit/On-Immeasurable-Magnitudes). A formal preprint, *"A Useless Recipe for Primes,"* is available on [Zenodo](https://zenodo.org/records/24992148) and in this repo under [`publication/`](publication).
+A rough version of this technique was originally published [here](https://github.com/EtherBit/A-Most-Curious-Algorithm) and [here](https://github.com/EtherBit/On-Immeasurable-Magnitudes). A formal preprint, *"A Useless Recipe for Primes,"* is available on [Zenodo](https://doi.org/10.5281/zenodo.20549510) and in this repo under [`publication/`](publication).
 
 ## The Algorithm in a Nutshell
 
@@ -146,7 +146,7 @@ The sieve wins on every practical axis — see *"The Combinatorial Explosion: An
 
 ## Citing
 
-If you use this work, please cite the Zenodo preprint (https://zenodo.org/records/24992148):
+If you use this work, please cite the Zenodo preprint (https://doi.org/10.5281/zenodo.20549510):
 
 ```bibtex
 @misc{kongawi2026useless,
@@ -154,8 +154,8 @@ If you use this work, please cite the Zenodo preprint (https://zenodo.org/record
   title     = {A Useless Recipe for Primes: A Partition-Based Algorithm for Prime Synthesis},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24992148},
-  url       = {https://zenodo.org/records/24992148}
+  doi       = {10.5281/zenodo.20549510},
+  url       = {https://doi.org/10.5281/zenodo.20549510}
 }
 ```
 
