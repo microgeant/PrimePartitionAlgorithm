@@ -44,6 +44,10 @@ For a longer view, [this Manim animation](publication/demo/NumberLineMagnificati
 
 ![Fulcrums On The Number Line](publication/demo/NumberLineMagnification_Fulcrums.gif)
 
+A still from the animation at 2:54, with the primes up to 113 marked on the number line:
+
+![Fulcrums On The Number Line at 2:54](publication/demo/NumberLineMagnification_2m54s.png)
+
 ## Quick Start
 
 No dependencies required. Grab the Python version and run it:
