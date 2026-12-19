@@ -44,7 +44,7 @@ For a longer view, [this Manim animation](publication/demo/NumberLineMagnificati
 
 ![Fulcrums On The Number Line](publication/demo/NumberLineMagnification_Fulcrums.gif)
 
-A snapshot showing the primes (up to 113) balancing around fulcrums (marked marked with triangles) on the number line:
+A snapshot after 5 iterations showing the primes (up to 113) balancing around fulcrums (marked with triangles) on the number line:
 
 ![Fulcrums On The Number Line at 2:54](publication/demo/NumberLineMagnification_2m54s.png)
 
