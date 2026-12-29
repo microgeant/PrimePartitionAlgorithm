@@ -20,6 +20,7 @@ __pycache__/
 venv/
 
 # Zig
+.zig-cache/
 zig-cache/
 zig-out/
 
