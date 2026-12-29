@@ -5,13 +5,13 @@ const Allocator = std.mem.Allocator;
 /// Zig implementation of Prime Partition Algorithm
 
 pub fn main() !void {
-    var gpa: std.heap.DebugAllocator(.{}) = .init;
-    defer std.debug.assert(gpa.deinit() == .ok);
+    var gpa: std.heap.SafeAllocator = .init(std.heap.page_allocator, .{});
+    defer std.debug.assert(gpa.deinit() == 0);
     const allocator = gpa.allocator();
 
     std.debug.print("=== ZIG VERSION ===\n", .{});
 
-    var initial = ArrayList(u64){ .items = &.{}, .capacity = 0 };
+    var initial = ArrayList(u64).empty;
     defer initial.deinit(allocator);
     try initial.append(allocator, 1);
     try initial.append(allocator, 2);
@@ -28,7 +28,7 @@ pub fn main() !void {
         try unique_set.put(prime, {});
     }
 
-    var sorted_primes = ArrayList(u64){ .items = &.{}, .capacity = 0 };
+    var sorted_primes = ArrayList(u64).empty;
     defer sorted_primes.deinit(allocator);
 
     var iter = unique_set.keyIterator();
@@ -64,7 +64,7 @@ const AlgorithmResult = struct {
 };
 
 fn runAlgorithm(allocator: Allocator, iterations: usize, initial: *const ArrayList(u64)) !AlgorithmResult {
-    var current = ArrayList(u64){ .items = &.{}, .capacity = 0 };
+    var current = ArrayList(u64).empty;
     defer current.deinit(allocator);
 
     // Copy initial values
@@ -72,7 +72,7 @@ fn runAlgorithm(allocator: Allocator, iterations: usize, initial: *const ArrayLi
         try current.append(allocator, item);
     }
 
-    var acc_primes = ArrayList(u64){ .items = &.{}, .capacity = 0 };
+    var acc_primes = ArrayList(u64).empty;
     errdefer acc_primes.deinit(allocator);
 
     var acc_counts = std.AutoHashMap(u64, u64).init(allocator);
@@ -91,7 +91,7 @@ fn runAlgorithm(allocator: Allocator, iterations: usize, initial: *const ArrayLi
             try distinct_set.put(prime, {});
         }
 
-        var distinct = ArrayList(u64){ .items = &.{}, .capacity = 0 };
+        var distinct = ArrayList(u64).empty;
         defer distinct.deinit(allocator);
 
         var iter = distinct_set.keyIterator();
@@ -118,7 +118,7 @@ fn runAlgorithm(allocator: Allocator, iterations: usize, initial: *const ArrayLi
             try current_set.put(item, {});
         }
 
-        var new_primes = ArrayList(u64){ .items = &.{}, .capacity = 0 };
+        var new_primes = ArrayList(u64).empty;
         defer new_primes.deinit(allocator);
 
         for (distinct.items) |prime| {
@@ -150,14 +150,14 @@ fn computePrimes(allocator: Allocator, seeds: *const ArrayList(u64)) !ArrayList(
     const max_exponent: u64 = 2;
 
     if (seeds.items.len == 0) {
-        return ArrayList(u64){ .items = &.{}, .capacity = 0 };
+        return .empty;
     }
 
     const max_prime = std.mem.max(u64, seeds.items);
     const range_start = max_prime + 1;
     const range_end = max_prime * max_prime - 1;
 
-    var candidates = ArrayList(u64){ .items = &.{}, .capacity = 0 };
+    var candidates = ArrayList(u64).empty;
     defer candidates.deinit(allocator);
 
     var partitions = try binaryPartitions(allocator, seeds);
@@ -226,7 +226,7 @@ fn computePrimes(allocator: Allocator, seeds: *const ArrayList(u64)) !ArrayList(
         }
     }
 
-    var primes = ArrayList(u64){ .items = &.{}, .capacity = 0 };
+    var primes = ArrayList(u64).empty;
     var iter = prime_set.keyIterator();
     while (iter.next()) |key| {
         try primes.append(allocator, key.*);
@@ -243,7 +243,7 @@ const Partition = struct {
 };
 
 fn binaryPartitions(allocator: Allocator, list: *const ArrayList(u64)) !ArrayList(Partition) {
-    var result = ArrayList(Partition){ .items = &.{}, .capacity = 0 };
+    var result = ArrayList(Partition).empty;
 
     if (list.items.len < 2) {
         return result;
@@ -266,8 +266,8 @@ fn binaryPartitions(allocator: Allocator, list: *const ArrayList(u64)) !ArrayLis
 
         // Only consider partitions where left size is 1 to half
         if (left_count >= 1 and left_count <= half) {
-            var left = ArrayList(u64){ .items = &.{}, .capacity = 0 };
-            var right = ArrayList(u64){ .items = &.{}, .capacity = 0 };
+            var left = ArrayList(u64).empty;
+            var right = ArrayList(u64).empty;
 
             j = 0;
             while (j < n) : (j += 1) {
@@ -291,7 +291,7 @@ fn binaryPartitions(allocator: Allocator, list: *const ArrayList(u64)) !ArrayLis
 }
 
 fn exponentCombinations(allocator: Allocator, size: usize, max_exp: u64) !ArrayList(ArrayList(u64)) {
-    var result = ArrayList(ArrayList(u64)){ .items = &.{}, .capacity = 0 };
+    var result = ArrayList(ArrayList(u64)).empty;
 
     if (size == 0) {
         return result;
@@ -307,7 +307,7 @@ fn exponentCombinations(allocator: Allocator, size: usize, max_exp: u64) !ArrayL
     // Generate all combinations
     var combo_idx: usize = 0;
     while (combo_idx < total) : (combo_idx += 1) {
-        var exps = ArrayList(u64){ .items = &.{}, .capacity = 0 };
+        var exps = ArrayList(u64).empty;
         var temp = combo_idx;
         i = 0;
         while (i < size) : (i += 1) {

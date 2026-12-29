@@ -6,7 +6,7 @@ This is the Zig implementation of the Prime Partition Algorithm.
 
 ## Prerequisites
 
-- Zig compiler (tested with Zig 0.16.0)
+- Zig compiler (tested with Zig 0.17.1)
 - Download from: https://ziglang.org/download/
 
 ## Building and Running
